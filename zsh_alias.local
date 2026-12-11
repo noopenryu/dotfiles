@@ -9,6 +9,7 @@ alias l='lsd -l'
 alias la='lsd -a'
 alias lla='lsd -la'
 alias lt='lsd --tree'
+alias cls='clear'
 
 # Fast vim edit config app alias
 alias configzsh="nvim $HOME/.zshrc"
@@ -43,10 +44,13 @@ alias gitp='git pull'
 # Replace du by dust (du-dust)
 alias du='dust'
 
+# systemd alias
+alias systemctlstatus='systemctl status'
+
 # Replace tail by lnav
 
 # listen ports
-alias listenports='ss -ltn'
+alias listenports='lsof -iTCP -sTCP:LISTEN -n -P'
 
 # Watch nvidia-smi
 alias gpu_log="watch -n0.1 nvidia-smi"
