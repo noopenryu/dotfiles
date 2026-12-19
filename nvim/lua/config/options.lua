@@ -32,3 +32,7 @@ for _, mode in ipairs(modes) do
     vim.keymap.set(mode, key, "<nop>", { silent = true, desc = "Disable arrow keys" })
   end
 end
+
+
+-- default open all fold
+vim.opt.foldlevel = 99

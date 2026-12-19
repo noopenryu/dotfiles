@@ -39,7 +39,7 @@ alias gitd='git diff'
 alias gitl='git log --online --graph --decorate --all'
 alias gitc='git commit -m'
 alias gitf='git fetch'
-alias gitp='git pull'
+alias gitp='git pull --rebase'
 
 # Replace du by dust (du-dust)
 alias du='dust'
