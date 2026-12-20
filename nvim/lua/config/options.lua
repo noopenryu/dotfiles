@@ -15,6 +15,7 @@ opt.expandtab = true
 opt.smartindent = false -- use nvim-treesitter smartindent hence disable it.
 opt.autoindent = true
 opt.breakindent = false -- because softwrap (opt.wrap set to false, hence it's would be set to false.
+opt.shiftround = true
 
 -- Search settings
 opt.ignorecase = true
@@ -28,6 +29,7 @@ opt.showmatch = true
 opt.cmdheight = 1
 opt.confirm = true -- confirm to save changes before existing modified buffer
 opt.ruler = false
+opt.signcolumn = "yes"
 
 -- File handling
 opt.autoread = true
@@ -42,6 +44,17 @@ opt.undofile = true
 -- Regex/Search perf handling (default for now)
 opt.redrawtime = 2000
 opt.maxmempattern = 1000
+
+-- Fold settings
+opt.smoothscroll = true
+opt.foldlevel = 99
+opt.grepprg = "rg --vimgrep"
+opt.grepformat = "%f:%l:%c:%m"
+
+-- Split behavior
+opt.splitbelow = true
+opt.splitright = true
+opt.splitkeep = "cursor" -- default as cursor, check is need chagne to screen
 
 opt.laststatus = 3
 
@@ -67,8 +80,3 @@ for _, mode in ipairs(modes) do
     vim.keymap.set(mode, key, "<nop>", { silent = true, desc = "Disable arrow keys" })
   end
 end
-
-
--- default open all fold
-vim.opt.foldlevel = 99
-

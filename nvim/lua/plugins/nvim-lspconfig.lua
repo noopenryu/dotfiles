@@ -7,10 +7,13 @@ return {
         'vtsls',
         'ty', -- python lsp from astral
         'gopls',
-        'jdtls',
         'rust_analyzer',
         'clangd',
         'lua_ls',
+        'bashls',
+        'yamlls',
+        'jsonls',
+        'docker_language_server'
       })
     end,
   }

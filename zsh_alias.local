@@ -97,3 +97,7 @@ backup_dotfiles() {
   )
 }
 
+# Language-server installation script (point to dotfiles repository)
+alias update-lua-ls="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_lua_ls.sh"
+alias update-jdtls="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_jdtls.sh"
+alias jdtls-clean="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_jdtls.sh --clean-cache"
