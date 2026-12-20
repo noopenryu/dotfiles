@@ -1,17 +1,52 @@
-vim.opt.showmatch = true      -- show matching brackets/parentheses
-vim.opt.tabstop = 2           -- number of visual spaces per TAB
-vim.opt.shiftwidth = 2        -- number of spaces to use for each step of (auto)indent
-vim.opt.expandtab = true      -- expand TAB to spaces
-vim.opt.relativenumber = true -- show relative line numbers
-vim.opt.number = true         -- show absolute line number on current line
-vim.opt.laststatus = 2        -- always show status line
-vim.opt.incsearch = true      -- search as characters are typed
-vim.opt.autowrite = true      -- automatically write a file on buffer switch
+local opt = vim.opt
 
-vim.opt.termguicolors = true
+opt.number = true
+opt.relativenumber = true
+opt.cursorline = true -- highlight current line
+opt.wrap = false -- no soft-wrap
+opt.scrolloff = 10 -- keep 10 row above/below cursor
+opt.sidescrolloff = 8 -- keep 8 column left/right of cursor
+
+-- Indentation
+opt.tabstop = 2
+opt.shiftwidth = 2
+opt.softtabstop = 2
+opt.expandtab = true
+opt.smartindent = false -- use nvim-treesitter smartindent hence disable it.
+opt.autoindent = true
+opt.breakindent = false -- because softwrap (opt.wrap set to false, hence it's would be set to false.
+
+-- Search settings
+opt.ignorecase = true
+opt.smartcase = true
+ -- opt.hlsearch = fasle
+opt.incsearch = true
+
+-- Visual settings
+opt.termguicolors = true
+opt.showmatch = true
+opt.cmdheight = 1
+opt.confirm = true -- confirm to save changes before existing modified buffer
+opt.ruler = false
+
+-- File handling
+opt.autoread = true
+opt.autowrite = true
+opt.autochdir = false
+opt.encoding = "UTF-8"
+opt.backup = false
+opt.writebackup = true
+opt.swapfile = false
+opt.undofile = true
+
+-- Regex/Search perf handling (default for now)
+opt.redrawtime = 2000
+opt.maxmempattern = 1000
+
+opt.laststatus = 3
 
 -- nvim clipboard
-vim.opt.clipboard = 'unnamedplus'
+opt.clipboard = 'unnamedplus'
 
 -- disable legacy plugins
 vim.g.loaded_python3_provider = 0
@@ -36,3 +71,4 @@ end
 
 -- default open all fold
 vim.opt.foldlevel = 99
+
