@@ -16,10 +16,10 @@ fi
 echo "Checking latest jdtls milestone..."
 LATEST_VERSION="$(
   curl -fsSL "$BASE_URL/" \
-    | grep -oE 'href="[0-9]+\.[0-9]+\.[0-9]+/"' \
+    | grep -oE "href=['\"](/jdtls/milestones/)?[0-9]+\.[0-9]+\.[0-9]+/?['\"]" \
     | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' \
     | sort -V \
-    | tail -n 1
+    | tail -n 1 || true
 )"
 
 if [[ -z "$LATEST_VERSION" ]]; then

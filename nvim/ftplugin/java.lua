@@ -9,6 +9,12 @@ local root_dir = vim.fs.root(0, {
   ".git",
 })
 
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+local has_blink, blink = pcall(require, 'blink.cmp')
+if has_blink then
+  capabilities = blink.get_lsp_capabilities(capabilities)
+end
+
 if not root_dir then
   return
 end
@@ -24,7 +30,8 @@ local config = {
     'jdtls',
     '-data',
     workspace_dir
-  }, 
+  },
+  capabilities = capabilities,
   root_dir = root_dir,
   init_options = {
     bundles = bundles,

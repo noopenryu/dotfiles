@@ -71,6 +71,9 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+-- autosave
+vim.g.autoformat = true
+
 -- disable arrow keys in nvim
 local modes = { "n", "i", "v" }
 local arrows = { "<Up>", "<Down>", "<Left>", "<Right>" }
