@@ -20,7 +20,7 @@ if not root_dir then
 end
 
 local project_name = vim.fn.fnamemodify(root_dir, ":t")
-local workspace_dir = vim.fn.stdpath('cache') .. 'jdtls/workspace/' .. project_name
+local workspace_dir = vim.fn.stdpath('cache') .. '/jdtls/workspace/' .. project_name
 
 local bundles = {}
 
@@ -52,7 +52,7 @@ local config = {
       eclipse = { downloadSources = true },
     },
   },
-  on_attach = function(_, bufnr) 
+  on_attach = function(_, bufnr)
     local map = function(mode, lhs, rhs, desc)
       vim.keymap.set(mode, lhs, rhs, {buffer = bufnr, desc = 'JDTLS: ' .. desc })
     end
