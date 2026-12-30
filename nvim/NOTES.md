@@ -107,3 +107,6 @@ Leader key is `<Space>`.
 | `<leader>ghb` | `n` | Blame line (full) |
 | `<leader>gtb` | `n` | Toggle inline line blame |
 | `<leader>jo` | `n` | JDTLS: Organize imports (Java files) |
+| `<leader>jv` | `n`, `v` | JDTLS: Extract variable (Java files) |
+| `<leader>jc` | `n`, `v` | JDTLS: Extract constant (Java files) |
+| `<leader>jm` | `v` | JDTLS: Extract method (Java files) |
