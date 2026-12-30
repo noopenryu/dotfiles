@@ -56,7 +56,8 @@ if [[ "$INSTALLED_TAR" == "$TAR_NAME" && -x "$BIN_LINK" ]]; then
 else
   URL="$BASE_URL/$LATEST_VERSION/$TAR_NAME"
   TMP_TAR="$(mktemp /tmp/jdtls-XXXXXX.tar.gz)"
-  trap 'rm -f "$TMP_TAR"' EXIT
+  TMP_LOMBOK_DIR=""
+  trap 'rm -f "$TMP_TAR"; [[ -n "$TMP_LOMBOK_DIR" ]] && rm -rf "$TMP_LOMBOK_DIR"' EXIT
 
   if [[ -n "$INSTALLED_TAR" ]]; then
     echo "Updating jdtls -> $LATEST_VERSION ($TAR_NAME)..."
@@ -68,12 +69,29 @@ else
   curl -fL "$URL" -o "$TMP_TAR"
   tar -tzf "$TMP_TAR" >/dev/null
 
+  # Giữ lại lombok.jar (và .lombok-version) nếu đã cài trong $INSTALL_DIR
+  if [[ -f "$INSTALL_DIR/lombok.jar" ]]; then
+    TMP_LOMBOK_DIR="$(mktemp -d /tmp/jdtls-lombok-XXXXXX)"
+    cp -p "$INSTALL_DIR/lombok.jar" "$TMP_LOMBOK_DIR/lombok.jar"
+    if [[ -f "$INSTALL_DIR/.lombok-version" ]]; then
+      cp -p "$INSTALL_DIR/.lombok-version" "$TMP_LOMBOK_DIR/.lombok-version"
+    fi
+  fi
+
   # Xoá sạch bản cũ & cài bản mới
   rm -rf "$INSTALL_DIR" "$BIN_LINK"
   mkdir -p "$INSTALL_DIR" "$(dirname "$BIN_LINK")"
   tar -xzf "$TMP_TAR" -C "$INSTALL_DIR"
   echo "$TAR_NAME" > "$VERSION_FILE"
   ln -sf "$INSTALL_DIR/bin/jdtls" "$BIN_LINK"
+
+  if [[ -n "$TMP_LOMBOK_DIR" ]]; then
+    cp -p "$TMP_LOMBOK_DIR/lombok.jar" "$INSTALL_DIR/lombok.jar"
+    if [[ -f "$TMP_LOMBOK_DIR/.lombok-version" ]]; then
+      cp -p "$TMP_LOMBOK_DIR/.lombok-version" "$INSTALL_DIR/.lombok-version"
+    fi
+    echo "Preserved existing lombok.jar in $INSTALL_DIR."
+  fi
 
   echo "Installed jdtls $LATEST_VERSION successfully."
 fi

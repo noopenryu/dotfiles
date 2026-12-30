@@ -101,3 +101,4 @@ backup_dotfiles() {
 alias update-lua-ls="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_lua_ls.sh"
 alias update-jdtls="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_jdtls.sh"
 alias jdtls-clean="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_jdtls.sh --clean-cache"
+alias update-lombok="${HOME}/Documents/codespace/dotfiles/scripts/lsp/install_lombok.sh"
